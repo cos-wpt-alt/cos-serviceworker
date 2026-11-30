@@ -1,0 +1,47 @@
+<!doctype html>
+<!--
+SPDX-FileCopyrightText: 2026 Thomas Steiner
+SPDX-License-Identifier: Apache-2.0
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sharing with the header</title>
+    <script src="../config.js"></script>
+    <script src="../../cos-serviceworker.js"></script>
+    <style>
+      :root {
+        color-scheme: light dark;
+        font-family: system-ui, sans-serif;
+      }
+      body {
+        margin: 0 auto;
+        max-width: 50rem;
+        padding: 1rem;
+        line-height: 1.5;
+      }
+      button {
+        font: inherit;
+        padding: 0.4rem 0.9rem;
+      }
+      pre {
+        white-space: pre-wrap;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Sharing with the header</h1>
+    <p>
+      This page stores a file in Cross-Origin Storage with
+      <code>origins</code> naming another site, then asks a frame from that site
+      to read it. <code>cos-serviceworker.js</code> adds the
+      <code>Cross-Origin-Storage-Allow-Origin</code> header that authorizes the
+      list, so the read succeeds. Compare with the
+      <a href="../without/">page without the header</a>.
+    </p>
+    <button id="run" type="button">Store and read</button>
+    <pre id="out"></pre>
+    <script type="module" src="../demo.js"></script>
+  </body>
+</html>

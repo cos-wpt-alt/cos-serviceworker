@@ -1,0 +1,23 @@
+<!doctype html>
+<!--
+SPDX-FileCopyrightText: 2026 Thomas Steiner
+SPDX-License-Identifier: Apache-2.0
+-->
+<meta charset="utf-8" />
+<title>cos-serviceworker reader</title>
+<script>
+  // Reads the file named by `?hash=` and reports to the embedding page.
+  (async () => {
+    const value = new URLSearchParams(location.search).get('hash');
+    try {
+      const handle = await navigator.crossOriginStorage.getFileHandle({
+        algorithm: 'SHA-256',
+        value,
+      });
+      const text = await (await handle.getFile()).text();
+      parent.postMessage({ ok: true, text }, '*');
+    } catch (error) {
+      parent.postMessage({ ok: false, name: error.name }, '*');
+    }
+  })();
+</script>

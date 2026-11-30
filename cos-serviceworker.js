@@ -1,0 +1,110 @@
+/*! cos-serviceworker - Thomas Steiner, based on coi-serviceworker by Guido Zuidhof and contributors (MIT) */
+// SPDX-FileCopyrightText: 2026 Thomas Steiner
+// SPDX-FileCopyrightText: 2021 Guido Zuidhof and contributors
+// SPDX-License-Identifier: Apache-2.0 AND MIT
+
+// Adds a `Cross-Origin-Storage-Allow-Origin` header to this origin's responses
+// through a service worker, for hosts that cannot set response headers, such
+// as GitHub Pages. The same file runs as the page script that registers the
+// worker and as the worker itself, following coi-serviceworker
+// (https://github.com/gzuidhof/coi-serviceworker).
+
+if (typeof window === 'undefined') {
+  // The worker. The origins to allow arrive in its own URL, so they survive
+  // the worker being stopped and restarted.
+  const allowOrigin = new URL(self.location.href).searchParams.get('allow');
+
+  self.addEventListener('install', () => self.skipWaiting());
+  self.addEventListener('activate', (event) =>
+    event.waitUntil(self.clients.claim()),
+  );
+
+  self.addEventListener('fetch', (event) => {
+    const { request } = event;
+    // Only this origin's own responses get the header. It authorizes sharing
+    // bytes that this origin's server supplies, so it must not be added to
+    // another server's responses.
+    if (!allowOrigin || new URL(request.url).origin !== self.location.origin) {
+      return;
+    }
+    event.respondWith(
+      fetch(request).then((response) => {
+        if (response.status === 0) {
+          return response;
+        }
+        const headers = new Headers(response.headers);
+        headers.set('Cross-Origin-Storage-Allow-Origin', allowOrigin);
+        return new Response(response.body, {
+          status: response.status,
+          statusText: response.statusText,
+          headers,
+        });
+      }),
+    );
+  });
+} else {
+  // The page.
+  (() => {
+    const script = document.currentScript;
+    const reloadedBySelf = sessionStorage.getItem('cosReloadedBySelf');
+    sessionStorage.removeItem('cosReloadedBySelf');
+
+    // Configure through `data-allow-origin` on the script element, or through
+    // a global `cos` object set before this script runs.
+    const cos = {
+      allowOrigin: script.dataset.allowOrigin ?? '',
+      scope: undefined,
+      shouldRegister: () => !reloadedBySelf,
+      doReload: () => location.reload(),
+      quiet: false,
+      ...window.cos,
+    };
+    const log = (...args) => !cos.quiet && console.log(...args);
+
+    // Accepts an array of origins or a string separated by spaces or commas,
+    // and normalizes it to the header's comma-separated form.
+    const allowOrigin = (
+      Array.isArray(cos.allowOrigin)
+        ? cos.allowOrigin
+        : cos.allowOrigin.split(/[\s,]+/)
+    )
+      .filter(Boolean)
+      .map((origin) => new URL(origin).origin)
+      .join(', ');
+
+    if (!allowOrigin || !cos.shouldRegister()) {
+      return;
+    }
+    if (!window.isSecureContext) {
+      log('cos-serviceworker: not registered, a secure context is required.');
+      return;
+    }
+    if (!navigator.serviceWorker) {
+      log(
+        'cos-serviceworker: not registered, service workers are unavailable.',
+      );
+      return;
+    }
+
+    const url = new URL(script.src);
+    url.searchParams.set('allow', allowOrigin);
+    navigator.serviceWorker.register(url, { scope: cos.scope }).then(
+      (registration) => {
+        log('cos-serviceworker: registered', registration.scope);
+        // A new or changed list installs a new worker. Reload so the
+        // document comes from it.
+        registration.addEventListener('updatefound', () => {
+          log('cos-serviceworker: reloading to use the updated worker.');
+          sessionStorage.setItem('cosReloadedBySelf', 'updatefound');
+          cos.doReload();
+        });
+        if (registration.active && !navigator.serviceWorker.controller) {
+          log('cos-serviceworker: reloading to use the worker.');
+          sessionStorage.setItem('cosReloadedBySelf', 'notcontrolling');
+          cos.doReload();
+        }
+      },
+      (error) => console.error('cos-serviceworker: failed to register', error),
+    );
+  })();
+}

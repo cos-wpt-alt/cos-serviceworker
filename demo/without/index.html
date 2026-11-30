@@ -1,0 +1,46 @@
+<!doctype html>
+<!--
+SPDX-FileCopyrightText: 2026 Thomas Steiner
+SPDX-License-Identifier: Apache-2.0
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sharing without the header</title>
+    <script src="../config.js"></script>
+
+    <style>
+      :root {
+        color-scheme: light dark;
+        font-family: system-ui, sans-serif;
+      }
+      body {
+        margin: 0 auto;
+        max-width: 50rem;
+        padding: 1rem;
+        line-height: 1.5;
+      }
+      button {
+        font: inherit;
+        padding: 0.4rem 0.9rem;
+      }
+      pre {
+        white-space: pre-wrap;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Sharing without the header</h1>
+    <p>
+      The same page without <code>cos-serviceworker.js</code>. Without the
+      <code>Cross-Origin-Storage-Allow-Origin</code> header, the browser drops
+      the <code>origins</code> list and keeps the file same-site, so the other
+      site cannot read it. Compare with the
+      <a href="../with/">page with the header</a>.
+    </p>
+    <button id="run" type="button">Store and read</button>
+    <pre id="out"></pre>
+    <script type="module" src="../demo.js"></script>
+  </body>
+</html>
