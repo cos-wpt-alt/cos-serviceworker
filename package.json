@@ -1,0 +1,27 @@
+{
+  "name": "cos-serviceworker",
+  "version": "0.1.0",
+  "description": "Sends the Cross-Origin-Storage-Allow-Origin header through a service worker, for hosts like GitHub Pages that cannot set response headers.",
+  "main": "cos-serviceworker.js",
+  "files": [
+    "cos-serviceworker.js",
+    "LICENSE",
+    "LICENSE-coi-serviceworker"
+  ],
+  "keywords": [
+    "cross-origin-storage",
+    "service-worker",
+    "github-pages",
+    "headers"
+  ],
+  "author": "Thomas Steiner",
+  "license": "Apache-2.0 AND MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/web-ai-community/cos-serviceworker.git"
+  },
+  "homepage": "https://github.com/web-ai-community/cos-serviceworker#readme",
+  "bugs": {
+    "url": "https://github.com/web-ai-community/cos-serviceworker/issues"
+  }
+}

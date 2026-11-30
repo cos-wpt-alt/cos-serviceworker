@@ -12,14 +12,23 @@ such as GitHub Pages. A page needs this header to share a
 [Cross-Origin Storage](https://github.com/WICG/cross-origin-storage) (COS) entry
 with a list of origins.
 
+**[Try the demo](https://web-ai-community.github.io/cos-serviceworker/demo/with/)**
+in a browser with Cross-Origin Storage.
+
 Based on [coi-serviceworker](https://github.com/gzuidhof/coi-serviceworker),
 which does the same for COOP and COEP.
 
 ## Usage
 
-Copy [`cos-serviceworker.js`](cos-serviceworker.js) to your site, since a
-service worker must come from your own origin, and include it with the origins
-to allow:
+Install it from npm, or download [`cos-serviceworker.js`](cos-serviceworker.js):
+
+```sh
+npm install cos-serviceworker
+```
+
+Serve `node_modules/cos-serviceworker/cos-serviceworker.js` from your own
+origin, since a service worker must come from there, and include it with the
+origins to allow:
 
 ```html
 <script
