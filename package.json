@@ -17,10 +17,10 @@
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/web-ai-community/cos-serviceworker.git"
+    "url": "git+https://github.com/tomayac/cos-serviceworker.git"
   },
-  "homepage": "https://github.com/web-ai-community/cos-serviceworker#readme",
+  "homepage": "https://github.com/tomayac/cos-serviceworker#readme",
   "bugs": {
-    "url": "https://github.com/web-ai-community/cos-serviceworker/issues"
+    "url": "https://github.com/tomayac/cos-serviceworker/issues"
   }
 }

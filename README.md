@@ -12,8 +12,8 @@ such as GitHub Pages. A page needs this header to share a
 [Cross-Origin Storage](https://github.com/WICG/cross-origin-storage) (COS) entry
 with a list of origins.
 
-**[Try the demo](https://web-ai-community.github.io/cos-serviceworker/demo/with/)**
-in a browser with Cross-Origin Storage.
+**[Try the demo](https://tomayac.github.io/cos-serviceworker/demo/with/)** in a
+browser with Cross-Origin Storage.
 
 Based on [coi-serviceworker](https://github.com/gzuidhof/coi-serviceworker),
 which does the same for COOP and COEP.
@@ -54,10 +54,10 @@ and `quiet`.
 ## Demo
 
 The page
-[with the header](https://web-ai-community.github.io/cos-serviceworker/demo/with/)
-stores a file with `origins` naming a second site, and a frame from that site
-reads it. The page
-[without the header](https://web-ai-community.github.io/cos-serviceworker/demo/without/)
+[with the header](https://tomayac.github.io/cos-serviceworker/demo/with/) stores
+a file with `origins` naming a second site, and a frame from that site reads it.
+The page
+[without the header](https://tomayac.github.io/cos-serviceworker/demo/without/)
 does the same, and the read fails, because the browser drops the unauthorized
 list. The second site is a mirror at
 [cos-wpt-alt.github.io](https://cos-wpt-alt.github.io/cos-serviceworker/demo/with/).

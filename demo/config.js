@@ -4,10 +4,7 @@
 // The demo's two sites. Each page reads from the other, unless `?reader=`
 // names a different origin.
 (() => {
-  const sites = [
-    'https://web-ai-community.github.io',
-    'https://cos-wpt-alt.github.io',
-  ];
+  const sites = ['https://tomayac.github.io', 'https://cos-wpt-alt.github.io'];
   window.readerOrigin =
     new URLSearchParams(location.search).get('reader') ??
     sites.find((site) => site !== location.origin) ??
