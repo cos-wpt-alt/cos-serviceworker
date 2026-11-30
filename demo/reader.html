@@ -15,9 +15,12 @@ SPDX-License-Identifier: Apache-2.0
         value,
       });
       const text = await (await handle.getFile()).text();
-      parent.postMessage({ ok: true, text }, '*');
+      parent.postMessage({ type: 'cos-demo-read', ok: true, text }, '*');
     } catch (error) {
-      parent.postMessage({ ok: false, name: error.name }, '*');
+      parent.postMessage(
+        { type: 'cos-demo-read', ok: false, name: error.name },
+        '*',
+      );
     }
   })();
 </script>

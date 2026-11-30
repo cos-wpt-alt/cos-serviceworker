@@ -35,7 +35,13 @@ const read = (hash) =>
     iframe.allow = 'cross-origin-storage';
     iframe.hidden = true;
     addEventListener('message', function onMessage(event) {
-      if (event.source !== iframe.contentWindow) return;
+      // The frame may post other messages, such as the COS extension's own.
+      if (
+        event.source !== iframe.contentWindow ||
+        event.data?.type !== 'cos-demo-read'
+      ) {
+        return;
+      }
       removeEventListener('message', onMessage);
       iframe.remove();
       resolve(event.data);
