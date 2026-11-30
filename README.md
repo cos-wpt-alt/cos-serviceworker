@@ -74,5 +74,5 @@ list. The second site is a mirror at
 
 ## License
 
-Apache 2.0, see [LICENSE](LICENSE). Portions from coi-serviceworker are under
-the MIT License, see [LICENSE-coi-serviceworker](LICENSE-coi-serviceworker).
+Apache 2.0, see [LICENSE](LICENSE). `cos-serviceworker.js` includes code from
+coi-serviceworker and carries its MIT notice.
