@@ -1,6 +1,6 @@
 {
   "name": "cos-serviceworker",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Sends the Cross-Origin-Storage-Allow-Origin header through a service worker, for hosts like GitHub Pages that cannot set response headers.",
   "main": "cos-serviceworker.js",
   "files": [

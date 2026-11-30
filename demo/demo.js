@@ -34,18 +34,26 @@ const read = (hash) =>
     const iframe = document.createElement('iframe');
     iframe.allow = 'cross-origin-storage';
     iframe.hidden = true;
-    addEventListener('message', function onMessage(event) {
-      // The frame may post other messages, such as the COS extension's own.
-      if (
-        event.source !== iframe.contentWindow ||
-        event.data?.type !== 'cos-demo-read'
-      ) {
-        return;
-      }
+    const done = (result) => {
+      clearTimeout(timer);
       removeEventListener('message', onMessage);
       iframe.remove();
-      resolve(event.data);
-    });
+      resolve(result);
+    };
+    const timer = setTimeout(
+      () => done({ ok: false, name: 'no answer from the frame in 10 s' }),
+      10_000,
+    );
+    function onMessage(event) {
+      // The frame may post other messages, such as the COS extension's own.
+      if (
+        event.source === iframe.contentWindow &&
+        event.data?.type === 'cos-demo-read'
+      ) {
+        done(event.data);
+      }
+    }
+    addEventListener('message', onMessage);
     iframe.src = `${reader}${base}/demo/reader.html?hash=${hash}`;
     document.body.append(iframe);
   });

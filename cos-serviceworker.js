@@ -111,22 +111,32 @@ if (typeof window === 'undefined') {
       return;
     }
 
+    let reloading = false;
+    const reload = (reason) => {
+      if (reloading) return;
+      reloading = true;
+      log(`cos-serviceworker: reloading, ${reason}.`);
+      sessionStorage.setItem('cosReloadedBySelf', reason);
+      cos.doReload();
+    };
+
+    // A new worker, or one with a changed list, takes over this page through
+    // `clients.claim()`. Reloading only then guarantees that the reloaded
+    // document comes from it. Reloading earlier, while it still installs,
+    // can load the document from the network.
+    navigator.serviceWorker.addEventListener('controllerchange', () =>
+      reload('the worker now controls this page'),
+    );
+
     const url = new URL(script.src);
     url.searchParams.set('allow', allowOrigin);
     navigator.serviceWorker.register(url, { scope: cos.scope }).then(
       (registration) => {
         log('cos-serviceworker: registered', registration.scope);
-        // A new or changed list installs a new worker. Reload so the
-        // document comes from it.
-        registration.addEventListener('updatefound', () => {
-          log('cos-serviceworker: reloading to use the updated worker.');
-          sessionStorage.setItem('cosReloadedBySelf', 'updatefound');
-          cos.doReload();
-        });
+        // An active worker that doesn't control the page, for example after
+        // a hard reload.
         if (registration.active && !navigator.serviceWorker.controller) {
-          log('cos-serviceworker: reloading to use the worker.');
-          sessionStorage.setItem('cosReloadedBySelf', 'notcontrolling');
-          cos.doReload();
+          reload('the worker is active but does not control this page');
         }
       },
       (error) => console.error('cos-serviceworker: failed to register', error),
